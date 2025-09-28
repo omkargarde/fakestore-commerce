@@ -1,4 +1,5 @@
 import { useParams } from "react-router";
+import ProductListing from "~/components/ProductListing";
 import { useGetProductsByIdQuery } from "~/store/api/productSlice";
 
 export default function ProductDetailsPage() {
@@ -23,7 +24,7 @@ export default function ProductDetailsPage() {
 	return (
 		<div className="container-fluid">
 			<h3>Product Details Page</h3>
-			<p>Product ID: {params.productId}</p>
+			<ProductListing product={productData} />
 		</div>
 	);
 }

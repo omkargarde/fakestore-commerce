@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router";
 import type { Product } from "~/store/api/productSlice";
 
-export default function Plp({ product }: { product: Product }) {
+export default function ProductListing({ product }: { product: Product }) {
 	const { id, title, image, price } = product;
 	const navigate = useNavigate();
 

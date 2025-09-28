@@ -1,6 +1,6 @@
 import { useGetProductsQuery } from "~/store/api/productSlice";
 import type { Route } from "./+types/home";
-import Plp from "~/components/Plp";
+import ProductListing from "~/components/ProductListing";
 
 // oxlint-disable-next-line no-empty-pattern
 export function meta({}: Route.MetaArgs) {
@@ -33,7 +33,7 @@ export default function Home() {
 				{productsData && (
 					<>
 						{productsData.map((product) => (
-							<Plp key={product.id} product={product} />
+							<ProductListing key={product.id} product={product} />
 						))}
 					</>
 				)}
