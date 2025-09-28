@@ -1,10 +1,28 @@
 import { useParams } from "react-router";
-import type { Route } from "./+types/ProductDetailsPage";
+import { useGetProductsByIdQuery } from "~/store/api/productSlice";
+
 export default function ProductDetailsPage() {
-	const params = useParams<Route.MetaArgs>();
+	const params = useParams();
+
+	const {
+		data: productData,
+		isLoading,
+		isError,
+		error,
+	} = useGetProductsByIdQuery(Number(params.productId));
+
+	if (isLoading) {
+		return <p>Loading...</p>;
+	}
+	if (isError) {
+		return <p>Error: {error.toString()}</p>;
+	}
+	if (!productData) {
+		return <p>No products found.</p>;
+	}
 	return (
 		<div className="container-fluid">
-			<h1>Product Details Page</h1>
+			<h3>Product Details Page</h3>
 			<p>Product ID: {params.productId}</p>
 		</div>
 	);
