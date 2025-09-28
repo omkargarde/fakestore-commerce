@@ -1,4 +1,6 @@
+import { useGetProductsQuery, type Product } from "~/store/api/productSlice";
 import type { Route } from "./+types/home";
+import Plp from "~/components/Plp";
 
 // oxlint-disable-next-line no-empty-pattern
 export function meta({}: Route.MetaArgs) {
@@ -9,11 +11,33 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
+	const {
+		data: productsData,
+		isError,
+		isLoading,
+		error,
+	} = useGetProductsQuery();
+	if (isLoading) {
+		return <p>Loading...</p>;
+	}
+	if (isError) {
+		return <p>Error: {error.toString()}</p>;
+	}
+	if (!productsData) {
+		return <p>No products found.</p>;
+	}
 	return (
 		<>
-			
-				<h1>Welcome to React Router!</h1>
-			
+			<h1>Welcome to React Router!</h1>
+			<section className="product-grid">
+				{productsData && (
+					<>
+						{productsData.map((product) => (
+							<Plp key={product.id} product={product} />
+						))}
+					</>
+				)}
+			</section>
 		</>
 	);
 }
