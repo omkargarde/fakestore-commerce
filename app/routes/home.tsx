@@ -1,4 +1,4 @@
-import { useGetProductsQuery, type Product } from "~/store/api/productSlice";
+import { useGetProductsQuery } from "~/store/api/productSlice";
 import type { Route } from "./+types/home";
 import Plp from "~/components/Plp";
 
@@ -23,7 +23,7 @@ export default function Home() {
 	if (isError) {
 		return <p>Error: {error.toString()}</p>;
 	}
-	if (!productsData) {
+	if (!productsData || productsData.length === 0) {
 		return <p>No products found.</p>;
 	}
 	return (
