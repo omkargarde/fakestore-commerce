@@ -1,6 +1,14 @@
-import { type RouteConfig, index, route } from "@react-router/dev/routes";
+import {
+	type RouteConfig,
+	index,
+	prefix,
+	route,
+} from "@react-router/dev/routes";
 
 export default [
 	index("routes/home.tsx"),
-	route("/product/:productId", "routes/ProductDetailsPage.tsx"),
+	...prefix("product", [
+		route("/:productId", "routes/ProductDetailsPage.tsx"),
+		route("/update", "routes/UpdateProductPage.tsx"),
+	]),
 ] satisfies RouteConfig;

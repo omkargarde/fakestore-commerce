@@ -11,6 +11,7 @@ import type { Route } from "./+types/root";
 import "./app.css";
 import { store } from "./store/store";
 import { Provider } from "react-redux";
+import Navbar from "./components/Navbar/Navbar";
 
 export const links: Route.LinksFunction = () => [];
 
@@ -35,8 +36,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
 	return (
 		<Provider store={store}>
-			<header></header>
-			<main className="container-fluid">
+			<header className="container-fluid">
+				<Navbar />
+			</header>
+			<main>
 				<Outlet />
 			</main>
 			<footer></footer>

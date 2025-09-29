@@ -1,4 +1,6 @@
 @import "open-props/style";
 @import "open-props/normalize";
 
-@import "./styles/layout.css"
+@import "./styles/main.css";
+@import "./styles/product-grid.css";
+@import "./styles/navbar.css";

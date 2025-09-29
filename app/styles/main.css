@@ -1,0 +1,5 @@
+main,
+.container-fluid {
+	max-width: calc(var(--size-content-1) * 8.5);
+	margin-inline: auto;
+}
