@@ -6,7 +6,7 @@ export default function Navbar() {
 			<ul>
 				<li>
 					<strong>
-						<Link to={"/"}>Acme Corp</Link>
+						<Link to="/">Acme Corp</Link>
 					</strong>
 				</li>
 			</ul>
