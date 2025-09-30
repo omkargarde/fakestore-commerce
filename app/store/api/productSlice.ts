@@ -19,7 +19,18 @@ export const productSlice = createApi({
 		getProductsById: builder.query<Product, number>({
 			query: (id) => `/products/${id}`,
 		}),
+		postAddNewProduct: builder.mutation<Product, Product>({
+			query: (newProduct) => ({
+				url: "/products",
+				method: "POST",
+				body: newProduct,
+			}),
+		}),
 	}),
 });
 
-export const { useGetProductsQuery, useGetProductsByIdQuery } = productSlice;
+export const {
+	useGetProductsQuery,
+	useGetProductsByIdQuery,
+	usePostAddNewProductMutation,
+} = productSlice;

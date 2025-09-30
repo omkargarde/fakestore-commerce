@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { usePostAddNewProductMutation } from "~/store/api/productSlice";
 
 interface FormErrors {
 	title: string | null;
@@ -41,6 +42,9 @@ function validateImage(image: string): string | null {
 }
 
 export default function UpdateProductPage() {
+	const [AddNewProduct, { isLoading, isSuccess }] =
+		usePostAddNewProductMutation();
+
 	const [formError, setFormError] = useState<FormErrors>({
 		title: null,
 		price: null,
@@ -49,8 +53,9 @@ export default function UpdateProductPage() {
 		image: null,
 	});
 
-	function handleFormSubmission(formData: FormData) {
-		// const formValues = Object.fromEntries(formData);
+	function handleFormSubmission(e: FormEvent<HTMLFormElement>) {
+		e.preventDefault();
+		const formData = new FormData(e.currentTarget);
 		const formValues = Object.fromEntries(formData.entries());
 		const errors: FormErrors = {
 			title: validateTitle(formValues.title as string),
@@ -65,37 +70,52 @@ export default function UpdateProductPage() {
 		const hasError = Object.values(errors).some((err) => err !== null);
 		if (!hasError) {
 			console.log(formValues);
-			// Proceed with form submission logic (API call, etc.)
+			const newProduct = {
+				id: Date.now(),
+				title: formValues.title as string,
+				price: parseFloat(formValues.price as string),
+				description: formValues.description as string,
+				category: formValues.category as string,
+				image: formValues.image as string,
+			};
+			AddNewProduct(newProduct);
+			e.currentTarget.reset();
 		}
 	}
 	return (
-		<form action={handleFormSubmission} noValidate>
-			<label>
-				Title:
-				<input type="text" name="title" required />
-				{formError.title && <span>{formError.title}</span>}
-			</label>
-			<label>
-				Price:
-				<input type="number" name="price" required />
-				{formError.price && <span>{formError.price}</span>}
-			</label>
-			<label>
-				Description:
-				<textarea name="description" required />
-				{formError.description && <span>{formError.description}</span>}
-			</label>
-			<label>
-				Category:
-				<input type="text" name="category" required />
-				{formError.category && <span>{formError.category}</span>}
-			</label>
-			<label>
-				Image URL:
-				<input type="text" name="image" required />
-				{formError.image && <span>{formError.image}</span>}
-			</label>
-			<button type="submit">Update</button>
-		</form>
+		<>
+			<h3>Add new product</h3>
+			{isSuccess && <p>Product updated successfully!</p>}
+			<form onSubmit={handleFormSubmission} noValidate>
+				<label>
+					Title:
+					<input type="text" name="title" required />
+					{formError.title && <span>{formError.title}</span>}
+				</label>
+				<label>
+					Price:
+					<input type="number" name="price" required />
+					{formError.price && <span>{formError.price}</span>}
+				</label>
+				<label>
+					Description:
+					<textarea name="description" required />
+					{formError.description && <span>{formError.description}</span>}
+				</label>
+				<label>
+					Category:
+					<input type="text" name="category" required />
+					{formError.category && <span>{formError.category}</span>}
+				</label>
+				<label>
+					Image URL:
+					<input type="text" name="image" required />
+					{formError.image && <span>{formError.image}</span>}
+				</label>
+				<button type="submit" disabled={isLoading}>
+					{isLoading ? "Updating..." : "Update"}
+				</button>
+			</form>
+		</>
 	);
 }
