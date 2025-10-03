@@ -1,7 +1,7 @@
-import { useRef, useState, type FormEvent } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import { z } from "zod";
 import { usePostAddNewProductMutation } from "~/store/api/productSlice";
-import { ProductFormSchema, type ProductFormData } from "~/types/product.model";
+import { type ProductFormData, ProductFormSchema } from "~/types/product.model";
 
 export default function AddNewProductPage() {
 	const [AddNewProduct, { isLoading, isSuccess, isError, error }] =
@@ -27,16 +27,16 @@ export default function AddNewProductPage() {
 			setFormError(null);
 		}
 	}
+
 	return (
 		<section className="form">
 			<header>
 				<h3>Add new product</h3>
 			</header>
-			{isSuccess && <p>Product updated successfully!</p>}
+			{isSuccess && <p>Product Added successfully!</p>}
 			{isError && (
-				<p className="error">Error updating product: {error.toString()}</p>
+				<p className="error">Error Adding product: {error.toString()}</p>
 			)}
-			{/* Display Zod errors for each field */}
 
 			<form onSubmit={handleFormSubmission} noValidate ref={formRef}>
 				<label>

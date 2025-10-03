@@ -1,5 +1,5 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { Product } from "~/types/product.model";
+import {createApi, fetchBaseQuery} from "@reduxjs/toolkit/query/react";
+import type {Product} from "~/types/product.model";
 
 export const productSlice = createApi({
 	reducerPath: "api",
@@ -31,5 +31,5 @@ export const productSlice = createApi({
 export const {
 	useGetProductsQuery,
 	useGetProductsByIdQuery,
-	usePostAddNewProductMutation,
+	usePostAddNewProductMutation,usePutUpdateExistingProductMutation
 } = productSlice;
