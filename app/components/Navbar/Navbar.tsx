@@ -12,10 +12,7 @@ export default function Navbar() {
 			</ul>
 			<ul>
 				<li>
-					<Link to="/product/update">Update</Link>
-				</li>
-				<li>
-					<a href="#">Services</a>
+					<Link to="/product/new-product">Add New Product</Link>
 				</li>
 				<li>
 					<a href="#">Products</a>

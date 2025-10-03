@@ -1,23 +1,16 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { z } from "zod";
 import { usePostAddNewProductMutation } from "~/store/api/productSlice";
+import { ProductFormSchema, type ProductFormData } from "~/types/product.model";
 
-const ProductFormSchema = z.object({
-	title: z.string().trim().min(1),
-	price: z.coerce.number().positive(),
-	description: z.string().trim().min(1),
-	category: z.string().trim().min(1),
-	image: z.url(),
-});
-
-type ProductFormData = z.infer<typeof ProductFormSchema>;
-
-export default function UpdateProductPage() {
+export default function AddNewProductPage() {
 	const [AddNewProduct, { isLoading, isSuccess, isError, error }] =
 		usePostAddNewProductMutation();
 
 	const [formError, setFormError] =
 		useState<z.core.$ZodFlattenedError<ProductFormData> | null>(null);
+
+	const formRef = useRef<HTMLFormElement | null>(null);
 
 	function handleFormSubmission(e: FormEvent<HTMLFormElement>) {
 		e.preventDefault();
@@ -35,52 +28,66 @@ export default function UpdateProductPage() {
 		}
 	}
 	return (
-		<>
-			<h3>Add new product</h3>
+		<section className="form">
+			<header>
+				<h3>Add new product</h3>
+			</header>
 			{isSuccess && <p>Product updated successfully!</p>}
-			{isError && <p>Error updating product: {error.toString()}</p>}
+			{isError && (
+				<p className="error">Error updating product: {error.toString()}</p>
+			)}
 			{/* Display Zod errors for each field */}
 
-			<form onSubmit={handleFormSubmission} noValidate>
+			<form onSubmit={handleFormSubmission} noValidate ref={formRef}>
 				<label>
 					Title:
-					<input type="text" name="title" />
+					<input type="text" name="title" placeholder="EnterTitle" />
 					{formError?.fieldErrors.title && (
-						<span>{formError.fieldErrors.title}</span>
+						<p className="error">{formError.fieldErrors.title}</p>
 					)}
 				</label>
 				<label>
 					Price:
-					<input type="number" name="price" />
+					<input type="number" name="price" placeholder="Enter Price" />
 					{formError?.fieldErrors.price && (
-						<span>{formError.fieldErrors.price}</span>
+						<p className="error">{formError.fieldErrors.price}</p>
 					)}
 				</label>
 				<label>
 					Description:
-					<textarea name="description" />
+					<textarea name="description" placeholder="Enter Description" />
 					{formError?.fieldErrors.description && (
-						<span>{formError.fieldErrors.description}</span>
+						<p className="error">{formError.fieldErrors.description}</p>
 					)}
 				</label>
 				<label>
 					Category:
-					<input type="text" name="category" />
+					<input type="text" name="category" placeholder="Enter Category" />
 					{formError?.fieldErrors.category && (
-						<span>{formError.fieldErrors.category}</span>
+						<p className="error">{formError.fieldErrors.category}</p>
 					)}
 				</label>
 				<label>
 					Image URL:
-					<input type="text" name="image" />
+					<input type="text" name="image" placeholder="Enter Image URL" />
 					{formError?.fieldErrors.image && (
-						<span>{formError.fieldErrors.image}</span>
+						<p className="error">{formError.fieldErrors.image}</p>
 					)}
 				</label>
 				<button type="submit" disabled={isLoading}>
 					{isLoading ? "Updating..." : "Update"}
 				</button>
+				<button
+					type="reset"
+					disabled={isLoading}
+					onClick={() => {
+						setFormError(null);
+						formRef.current?.reset();
+					}}
+				>
+					Reset
+				</button>
 			</form>
-		</>
+		</section>
 	);
 }

@@ -1,13 +1,5 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-
-export interface Product {
-	id: number;
-	title: string;
-	price: number;
-	description: string;
-	category: string;
-	image: string;
-}
+import type { Product } from "~/types/product.model";
 
 export const productSlice = createApi({
 	reducerPath: "api",
@@ -24,6 +16,13 @@ export const productSlice = createApi({
 				url: "/products",
 				method: "POST",
 				body: newProduct,
+			}),
+		}),
+		putUpdateExistingProduct: builder.mutation<Product, Product>({
+			query: (updatedProduct) => ({
+				url: `/products/${updatedProduct.id}`,
+				method: "PUT",
+				body: updatedProduct,
 			}),
 		}),
 	}),

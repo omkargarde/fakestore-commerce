@@ -9,6 +9,7 @@ export default [
 	index("routes/home.tsx"),
 	...prefix("product", [
 		route("/:productId", "routes/ProductDetailsPage.tsx"),
-		route("/update", "routes/UpdateProductPage.tsx"),
+		route("/new-product", "routes/AddNewProductPage.tsx"),
+		route("/update-product/:productId", "routes/UpdateExistingProductPage.tsx"),
 	]),
 ] satisfies RouteConfig;
