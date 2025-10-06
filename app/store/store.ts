@@ -1,12 +1,12 @@
-import { configureStore } from "@reduxjs/toolkit";
-import { productSlice } from "./api/productSlice";
+import {configureStore} from "@reduxjs/toolkit";
+import {productSlice} from "./api/productSlice";
 
 export const store = configureStore({
-	reducer: {
-		[productSlice.reducerPath]: productSlice.reducer,
-	},
-	middleware: (getDefaultMiddleware) =>
-		getDefaultMiddleware().concat(productSlice.middleware),
+    reducer: {
+        [productSlice.reducerPath]: productSlice.reducer,
+    },
+    middleware: (getDefaultMiddleware) =>
+        getDefaultMiddleware().concat(productSlice.middleware),
 });
 
 // Infer the `RootState` and `AppDispatch` types from the store itself

@@ -1,9 +1,10 @@
 import {createApi, fetchBaseQuery} from "@reduxjs/toolkit/query/react";
 import type {Product} from "~/types/product.model";
+import {AppConstants} from "~/constants/constants";
 
 export const productSlice = createApi({
     reducerPath: "api",
-    baseQuery: fetchBaseQuery({baseUrl: "https://fakestoreapi.com"}),
+    baseQuery: fetchBaseQuery({baseUrl: AppConstants.BASE_URL}),
     endpoints: (builder) => ({
         getProducts: builder.query<Product[], void>({
             query: () => "/products",
