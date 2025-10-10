@@ -25,5 +25,18 @@ export const cartSlice = createApi({
 				body: cart,
 			}),
 		}),
+		UpdateExistingCart: builder.mutation<string, Cart>({
+			query: (cart) => ({
+				url: `/carts/${cart.id}`,
+				method: "PUT",
+				body: cart,
+			}),
+		}),
+		deleteCart: builder.mutation<string, number>({
+			query: (id) => ({
+				url: `/carts/${id}`,
+				method: "DELETE",
+			}),
+		}),
 	}),
 });
