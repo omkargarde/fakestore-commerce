@@ -1,3 +1,3 @@
 export default function UpdateProduct() {
-    return <div>Update Product Component</div>;
+  return <div>Update Product Component</div>
 }
