@@ -15,6 +15,9 @@ export const cartSlice = createApi({
 		getCart: builder.query<string, null>({
 			query: () => "/carts",
 		}),
+		getCartById: builder.query<string, number>({
+			query: (id) => `/carts/${id}`,
+		}),
 		addNewCart: builder.mutation<string, Cart>({
 			query: (cart) => ({
 				url: "/carts",
